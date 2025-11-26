@@ -1,0 +1,103 @@
+# Code Scanner Configuration
+# Nightly scan using vLLM with OpenAI-compatible API
+
+# Root directory containing projects to scan
+projects_root: "/projects"
+
+vllm:
+  # vLLM server host and port
+  host: "localhost"
+  port: 8000
+  # Model to use (must be loaded in vLLM)
+  model: "Qwen/Qwen2.5-Coder-7B-Instruct"
+
+schedule:
+  # Max iterations per scan run
+  max_iterations: 50
+  # Cooldown between file scans (seconds)
+  cooldown_seconds: 30
+
+# Repositories to scan
+repositories:
+  - name: "my-project"
+    path: "my-project"
+    languages: ["python"]
+    scan_patterns:
+      - "**/*.py"
+    exclude_patterns:
+      - "__pycache__/**"
+      - "*.pyc"
+      - ".venv/**"
+      - "venv/**"
+
+  # Add more repositories as needed
+  # - name: "another-project"
+  #   path: "another-project"
+  #   languages: ["rust", "python"]
+  #   scan_patterns:
+  #     - "src/**/*.rs"
+  #     - "**/*.py"
+  #   exclude_patterns:
+  #     - "target/**"
+
+# Analysis types to enable
+analysis_types:
+  - name: "bug_detection"
+    enabled: true
+    priority: 1
+
+  - name: "performance"
+    enabled: true
+    priority: 2
+
+  - name: "security"
+    enabled: true
+    priority: 3
+
+  - name: "code_quality"
+    enabled: true
+    priority: 4
+
+# JIRA integration (optional)
+jira:
+  enabled: false
+  project_key: "PROJ"
+  # Auto-create tickets for findings above this confidence
+  confidence_threshold: 0.75
+  # Labels to add to created tickets
+  labels: ["code-scanner", "automated"]
+  # Maximum tickets to create per run (safety limit)
+  max_tickets_per_run: 10
+  # Create summary ticket if more findings than this threshold
+  review_threshold: 5
+  # Delay between ticket creation (seconds)
+  ticket_delay_seconds: 2
+
+# Output settings
+output:
+  # Where to store scan results
+  results_dir: "results"
+  # Keep last N scan results
+  keep_results: 30
+  # Log level
+  log_level: "INFO"
+
+# Finding deduplication
+dedup:
+  enabled: true
+  # Path to SQLite database for tracking findings
+  db_path: "data/findings.db"
+  # Days to keep resolved findings before cleanup
+  cleanup_days: 30
+  # Line number tolerance for fingerprinting
+  line_tolerance: 5
+
+# Email reporting (optional)
+email:
+  enabled: false
+  # from_email and to_email from environment variables EMAIL_FROM and EMAIL_TO
+  # Or set directly here:
+  # from_email: "scanner@example.com"
+  # to_email: "team@example.com"
+  send_daily_report: true
+  send_weekly_overview: false

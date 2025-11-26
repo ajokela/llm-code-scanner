@@ -1,0 +1,95 @@
+# Weekly Deep Code Scanner Configuration
+# Uses Ollama for complex reasoning and business logic analysis
+
+# Root directory containing projects to scan
+projects_root: "/projects"
+
+ollama:
+  # Ollama server host and port
+  host: "localhost"
+  port: 11434
+  # Model with strong reasoning capabilities
+  model: "llama3:70b"
+  # Longer timeout for complex reasoning (5 minutes)
+  timeout_seconds: 300
+
+schedule:
+  # Max files per weekly run
+  max_files: 50
+  # Cooldown between files (seconds) - longer for deep analysis
+  cooldown_seconds: 60
+  # Rescan files after N days (0 = never rescan, prioritize unscanned files)
+  rescan_after_days: 30
+
+# Focus on high-risk code paths that need deep reasoning
+repositories:
+  - name: "my-project"
+    path: "my-project"
+    languages: ["python"]
+    # Focus on core logic and complex code
+    scan_patterns:
+      - "**/*.py"
+    exclude_patterns:
+      - "__pycache__/**"
+      - "*.pyc"
+      - ".venv/**"
+      - "tests/**"
+    priority: 1
+
+# Analysis types - focused on complex issues
+analysis_types:
+  - name: "business_logic"
+    enabled: true
+    priority: 1
+    description: "Logic errors in business rules and calculations"
+
+  - name: "concurrency"
+    enabled: true
+    priority: 1
+    description: "Race conditions, deadlocks, thread safety"
+
+  - name: "data_flow"
+    enabled: true
+    priority: 2
+    description: "Data corruption, state inconsistency, flow errors"
+
+  - name: "security_deep"
+    enabled: true
+    priority: 2
+    description: "Complex security issues requiring context understanding"
+
+  - name: "architectural"
+    enabled: true
+    priority: 3
+    description: "Design issues, coupling, abstraction leaks"
+
+# JIRA integration (optional)
+jira:
+  enabled: false
+  project_key: "PROJ"
+  # Higher confidence threshold for deep scan
+  confidence_threshold: 0.80
+  labels: ["code-scanner", "deep-scan", "weekly"]
+  max_tickets_per_run: 5
+  review_threshold: 3
+  ticket_delay_seconds: 3
+
+# Output settings
+output:
+  results_dir: "results/weekly"
+  keep_results: 12  # ~3 months of weekly scans
+  log_level: "INFO"
+
+# Deduplication
+dedup:
+  enabled: true
+  # Shared database with nightly scanner
+  db_path: "data/findings.db"
+  cleanup_days: 60  # Keep longer for weekly findings
+  line_tolerance: 5
+
+# Email reporting (optional)
+email:
+  enabled: false
+  send_daily_report: true
+  send_weekly_overview: true

@@ -1,0 +1,30 @@
+Analyze the following code carefully. Look for:
+
+**Bugs & Logic Errors:**
+- Off-by-one errors
+- Incorrect boundary checks
+- Wrong operator usage
+- Logic inversions
+- Null/None handling issues
+- Type mismatches
+
+**Performance Issues:**
+- Unnecessary allocations
+- Redundant calculations
+- Inefficient algorithms
+- Missing caching opportunities
+
+**Security Vulnerabilities:**
+- Input validation gaps
+- Injection vulnerabilities
+- Unsafe operations
+- Information disclosure
+
+**Code Quality:**
+- Dead code
+- Unreachable branches
+- Missing error handling
+- Magic numbers without context
+
+Be precise about line numbers and provide specific, actionable suggestions.
+Only report issues with confidence >= 0.7.

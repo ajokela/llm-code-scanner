@@ -1,0 +1,15 @@
+# LLM Code Scanner Dependencies
+
+# Core
+pydantic>=2.0.0
+PyYAML>=6.0
+openai>=1.0.0
+requests>=2.28.0
+tenacity>=8.2.0
+rich>=13.0.0
+
+# Email (optional - for SendGrid reports)
+sendgrid>=6.9.0
+
+# Google Cloud (optional - for Secret Manager)
+# google-cloud-secret-manager>=2.16.0

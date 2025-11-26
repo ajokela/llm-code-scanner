@@ -1,0 +1,51 @@
+Perform a DEEP analysis of the following code. This is not a surface-level scan - you must reason carefully about the code's behavior.
+
+STEP 1: UNDERSTAND THE CODE'S PURPOSE
+First, explain in 2-3 sentences what this code is trying to accomplish. What is its role in the larger system?
+
+STEP 2: TRACE EXECUTION PATHS
+Walk through the main execution paths. For each path:
+- What inputs trigger this path?
+- What state is modified?
+- What outputs are produced?
+
+STEP 3: IDENTIFY EDGE CASES
+Consider boundary conditions and unusual inputs:
+- What happens with zero/null/empty values?
+- What about extremely large or small values?
+- What if external dependencies fail?
+- What if this code is called concurrently?
+
+STEP 4: CHECK BUSINESS LOGIC
+- Are units consistent throughout?
+- Are physical/logical limits respected?
+- Are formulas mathematically correct?
+- Are error conditions handled properly?
+
+STEP 5: ANALYZE DATA FLOW
+- Where does data come from?
+- How is it transformed?
+- Where does it go?
+- Can data be corrupted or lost along the way?
+
+STEP 6: REPORT FINDINGS
+For each issue found, provide:
+
+{
+  "file_path": "<file path>",
+  "line_start": <line number>,
+  "line_end": <line number or null>,
+  "finding_type": "bug|performance|security|code_quality|potential_issue",
+  "severity": "critical|high|medium|low|info",
+  "title": "<concise title, max 100 chars>",
+  "description": "<detailed explanation with step-by-step reasoning>",
+  "suggestion": "<concrete fix with code example>",
+  "confidence": <0.0-1.0>,
+  "code_snippet": "<relevant code>"
+}
+
+REMEMBER:
+- Only report issues with >80% confidence
+- Provide clear reasoning chain for each issue
+- Include concrete examples of when the issue would manifest
+- Focus on issues that require deep understanding, not surface-level style issues
